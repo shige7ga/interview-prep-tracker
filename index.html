@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#187454">
+  <meta name="description" content="面接の練習と実践を記録して、次の一歩を見つける面接対策トラッカー。">
+  <title>面接対策トラッカー | Interview Tracker</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/questions.js" defer></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">メインコンテンツへ</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="メインナビゲーション">
+      <a class="brand" href="#dashboard"><span class="brand-mark" aria-hidden="true">i.</span><span class="brand-name">面接対策<br>トラッカー<small>INTERVIEW TRACKER</small></span></a>
+      <nav>
+        <a class="nav-link is-active" href="#dashboard"><span aria-hidden="true">◫</span>ダッシュボード</a>
+        <a class="nav-link" href="#stage"><span aria-hidden="true">↗</span>ステージ・目標</a>
+        <a class="nav-link" href="#today"><span aria-hidden="true">◷</span>今日の練習</a>
+        <a class="nav-link" href="#questions"><span aria-hidden="true">☷</span>質問一覧</a>
+        <a class="nav-link" href="#interviews"><span aria-hidden="true">◇</span>実践の記録</a>
+        <a class="nav-link" href="#settings"><span aria-hidden="true">⚙</span>設定</a>
+      </nav>
+      <div class="sidebar-note"><span class="eyebrow">SMALL STEPS, REAL PROGRESS</span><p>完璧を待たずに、<br>実践から学ぼう。</p><small>データはこのブラウザに保存されます。</small></div>
+    </aside>
+    <main id="main" class="main-content">
+      <header class="page-header"><div><p class="eyebrow">YOUR INTERVIEW JOURNEY</p><h1>準備を、次の一歩へ。</h1><p class="section-description">練習の積み重ねと、実践で得た気づきをひとつに。</p></div><div class="header-actions"><span id="current-date" class="muted"></span><button class="button primary" data-action="random">ランダムに練習 <span aria-hidden="true">↗</span></button></div></header>
+      <div id="storage-warning" class="notice warning" role="alert" hidden></div>
+      <noscript><p class="notice warning">このアプリを使用するにはJavaScriptを有効にしてください。</p></noscript>
+
+      <section id="dashboard" class="section" aria-labelledby="dashboard-title">
+        <div class="section-heading"><div><p class="eyebrow">01 / OVERVIEW</p><h2 id="dashboard-title">ダッシュボード</h2></div><span class="tag">あなたのペースで、一歩ずつ</span></div>
+        <div id="metrics" class="metric-grid"></div>
+        <div class="dashboard-grid"><div class="card"><div class="section-heading"><h3>習熟度の分布</h3><span id="question-total" class="muted"></span></div><div id="mastery-distribution" class="mastery-list"></div></div><div class="card"><p class="eyebrow">READINESS</p><h3>主要質問の準備状況</h3><div id="major-progress"></div><p class="field-help">回数は行動の記録。習熟度は、自分で確かめた回答力です。</p></div></div>
+      </section>
+
+      <section id="stage" class="section" aria-labelledby="stage-title">
+        <div class="section-heading"><div><p class="eyebrow">02 / NEXT STEP</p><h2 id="stage-title">現在のステージ・次の目標</h2></div></div>
+        <div id="stage-content" class="card stage-card"></div>
+        <div class="card"><div class="section-heading"><div><h3>応募準備チェックリスト</h3><p class="field-help">準備が整ったら、応募と練習を並行しましょう。</p></div><span id="checklist-progress" class="tag"></span></div><div id="application-checklist" class="criteria-grid"></div></div>
+      </section>
+
+      <section id="today" class="section" aria-labelledby="today-title">
+        <div class="section-heading"><div><p class="eyebrow">03 / DAILY PRACTICE</p><h2 id="today-title">今日の練習状況</h2></div><a href="#questions" class="button secondary small">質問から練習する</a></div>
+        <div class="today-grid"><div id="today-goal" class="card goal-card"></div><div class="card"><div class="section-heading"><h3>直近7日間</h3><span id="weekly-total" class="muted small-text"></span></div><div id="weekly-chart" class="weekly-chart" aria-label="直近7日間の練習回数と時間"></div></div></div>
+      </section>
+
+      <section id="questions" class="section" aria-labelledby="questions-title">
+        <div class="section-heading"><div><p class="eyebrow">04 / QUESTION LIBRARY</p><h2 id="questions-title">質問一覧 <span id="filtered-count" class="muted small-text"></span></h2></div><button class="button primary" data-action="add-question">＋ 質問を追加</button></div>
+        <div class="card toolbar"><div class="filters-grid">
+          <div class="field search-field"><label for="search">質問を検索</label><input id="search" type="search" placeholder="質問のキーワードを入力"></div>
+          <div class="field"><label for="filter-category">カテゴリ</label><select id="filter-category"><option value="all">すべてのカテゴリ</option><option value="normal">通常質問</option><option value="app">アプリ開発質問</option><option value="technical">技術質問</option></select></div>
+          <div class="field"><label for="filter-level">習熟度</label><select id="filter-level"><option value="all">すべての習熟度</option><option value="unstarted">未着手（Lv.0）</option><option value="weak">苦手（Lv.2以下）</option><option value="ready">実践可能（Lv.3以上）</option><option value="mastered">習熟済み（Lv.4以上）</option></select></div>
+          <div class="field"><label for="filter-frequency">頻出度</label><select id="filter-frequency"><option value="all">すべての頻出度</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select></div>
+          <div class="field"><label for="sort">並び替え</label><select id="sort"><option value="priority">練習優先度順</option><option value="created">登録順</option><option value="frequency">頻出度が高い順</option><option value="level">習熟度が低い順</option><option value="count">練習回数が少ない順</option><option value="oldest">最終練習日が古い順</option></select></div>
+        </div><div class="inline-actions"><label class="checkbox-field"><input id="filter-major" type="checkbox">主要質問のみ</label><label class="checkbox-field"><input id="filter-untouched" type="checkbox">今日まだ練習していない</label><button class="button ghost small" data-action="reset-filters">絞り込みをリセット</button></div></div>
+        <details class="card level-guide"><summary>習熟度の判断基準を確認</summary><dl><dt>Lv.0 未着手</dt><dd>まだ評価・練習していない</dd><dt>Lv.1 音読</dt><dd>原稿を見ながら読める</dd><dt>Lv.2 キーワード</dt><dd>キーワードを見ながら話せる</dd><dt>Lv.3 実践可能</dt><dd>何も見ずに、多少詰まっても最後まで話せる</dd><dt>Lv.4 習熟済み</dt><dd>何も見ずに、簡潔かつ自然に話せる</dd><dt>Lv.5 応用可能</dt><dd>質問の言い換えや深掘りにも対応できる</dd></dl><p class="field-help">習熟度は自分で評価します。練習回数による自動変更はありません。</p></details>
+        <p class="field-help">おすすめ順：主要・苦手 → 主要・Lv.3 → その他・苦手 → その他・Lv.3 → Lv.4以上。同順位では頻出度と最終練習日を優先します。</p>
+        <div id="question-list" class="question-list"></div>
+      </section>
+
+      <section id="interviews" class="section" aria-labelledby="interviews-title">
+        <div class="section-heading"><div><p class="eyebrow">05 / LEARN BY DOING</p><h2 id="interviews-title">模擬面接・実際の面接の記録</h2></div><button class="button primary" data-action="add-interview">＋ 面接を記録</button></div>
+        <div class="card application-counter"><div><h3>企業への応募数</h3><p class="field-help">ステージに関係なく、応募・面接を記録できます。</p></div><div class="inline-actions"><button class="button secondary" data-action="application-minus" aria-label="応募数を1減らす">−</button><strong id="application-count" class="counter">0</strong><span>社</span><button class="button primary" data-action="application-plus" aria-label="応募数を1増やす">＋</button></div></div>
+        <div id="interview-list" class="interview-grid"></div>
+      </section>
+
+      <section id="settings" class="section" aria-labelledby="settings-title">
+        <div class="section-heading"><div><p class="eyebrow">06 / YOUR PREFERENCES</p><h2 id="settings-title">設定</h2></div></div>
+        <div class="settings-grid"><form id="settings-form" class="card settings-card"><h3>練習時間の設定</h3><p class="field-help">時間は分単位です。1回あたりの時間を変えると、過去を含む練習時間の集計に適用されます。</p><div class="form-grid"><div class="field"><label for="weekday-minutes">平日の目標（分）</label><input id="weekday-minutes" name="weekdayMinutes" type="number" min="0" max="1440" step="1" required></div><div class="field"><label for="weekend-minutes">休日の目標（分）</label><input id="weekend-minutes" name="weekendMinutes" type="number" min="0" max="1440" step="1" required></div><div class="field"><label for="practice-minutes">1回の練習時間（分）</label><input id="practice-minutes" name="minutesPerPractice" type="number" min="0.1" max="1440" step="0.1" required></div></div><button class="button primary" type="submit">設定を保存</button></form><div class="card settings-card"><h3>データのバックアップ</h3><p class="field-help">データはこのブラウザだけに保存されます。定期的にJSONを保存してください。別のブラウザには自動で同期されません。</p><div class="stack"><button class="button secondary" data-action="export">JSONをエクスポート</button><button class="button secondary" data-action="import">JSONをインポート</button><input id="import-file" type="file" accept=".json,application/json" hidden><button class="button danger" data-action="reset">すべてのデータを初期化</button></div><p class="field-help">インポートは全データを置き換えます。保存形式：バージョン1</p></div></div>
+      </section>
+      <footer class="page-footer">Interview Tracker <span aria-hidden="true">·</span> 準備と実践を、あなたのペースで。</footer>
+    </main>
+  </div>
+  <dialog id="question-dialog" class="modal wide-modal" aria-labelledby="question-dialog-title"><form id="question-form"><div class="modal-header"><h2 id="question-dialog-title">質問を追加</h2><button class="close-button" type="button" data-action="close-dialog" aria-label="閉じる">×</button></div><div class="modal-body"><input name="id" type="hidden"><div class="field"><label for="question-text">質問内容 <span class="muted">必須</span></label><textarea id="question-text" name="text" rows="2" maxlength="1000" required></textarea></div><div class="form-grid"><div class="field"><label for="question-category">カテゴリ</label><select id="question-category" name="category"><option value="normal">通常質問</option><option value="app">アプリ開発質問</option><option value="technical">技術質問</option></select></div><div class="field"><label for="question-frequency">頻出度</label><select id="question-frequency" name="frequency"><option value="3">★★★ よく聞かれる</option><option value="2">★★ ときどき聞かれる</option><option value="1">★ まれに聞かれる</option></select></div><div class="field"><label for="question-target">目標練習回数</label><input id="question-target" name="target" type="number" min="1" max="1000000000" value="100" required></div><div class="field"><label for="question-role">応募判定の必須質問</label><select id="question-role" name="role"><option value="">指定なし</option><option value="introduction">自己紹介</option><option value="career-change">転職理由</option><option value="app-overview">アプリの概要</option></select></div></div><p class="field-help">必須質問の指定は各項目1問まで。指定された質問が主要質問でなくてもLv.3以上である必要があります。</p><label class="checkbox-field"><input name="isMajor" type="checkbox" checked>主要質問にする</label><div class="field"><label for="question-script">回答原稿</label><textarea id="question-script" name="script" rows="5" maxlength="20000" placeholder="自分の言葉で、回答の流れを書きましょう。"></textarea></div><div class="field"><label for="question-keywords">回答キーワード</label><textarea id="question-keywords" name="keywords" rows="2" maxlength="20000" placeholder="伝えたい要点や、思い出すためのキーワード"></textarea></div><div class="field"><label for="question-memo">メモ</label><textarea id="question-memo" name="memo" rows="2" maxlength="20000"></textarea></div><p id="question-error" class="form-error" role="alert"></p></div><div class="modal-footer"><button type="button" class="button secondary" data-action="close-dialog">キャンセル</button><button type="submit" class="button primary">質問を保存</button></div></form></dialog>
+  <dialog id="random-dialog" class="modal" aria-labelledby="random-title"><div class="modal-header"><h2 id="random-title">ランダム練習</h2><button class="close-button" data-action="close-dialog" aria-label="閉じる">×</button></div><div class="modal-body"><div class="field"><label for="random-scope">出題する質問</label><select id="random-scope"><option value="all">全質問</option><option value="major">主要質問のみ</option><option value="weak">苦手な質問のみ（Lv.2以下）</option><option value="filtered">現在の絞り込み条件</option></select></div><div id="random-question"></div></div><div class="modal-footer"><button class="button secondary" data-action="next-random">別の質問へ</button><button class="button primary" data-action="reveal-answer">回答を確認</button></div></dialog>
+  <dialog id="interview-dialog" class="modal wide-modal" aria-labelledby="interview-dialog-title"><form id="interview-form"><div class="modal-header"><h2 id="interview-dialog-title">面接を記録</h2><button class="close-button" type="button" data-action="close-dialog" aria-label="閉じる">×</button></div><div class="modal-body"><input name="id" type="hidden"><div class="form-grid"><div class="field"><label for="interview-date">実施日</label><input id="interview-date" name="date" type="date" required></div><div class="field"><label for="interview-type">種別</label><select id="interview-type" name="type"><option value="mock">模擬面接</option><option value="real">実際の面接</option></select></div><div class="field"><label for="interview-company">企業名・面接相手（任意）</label><input id="interview-company" name="company" maxlength="500"></div><div class="field"><label for="interview-rating">自己評価</label><select id="interview-rating" name="rating"><option value="1">1 / 5</option><option value="2">2 / 5</option><option value="3" selected>3 / 5</option><option value="4">4 / 5</option><option value="5">5 / 5</option></select></div></div><div class="field"><label for="interview-good">うまく回答できた質問</label><textarea id="interview-good" name="goodAnswers" rows="2" maxlength="20000"></textarea></div><div class="field"><label for="interview-weak">回答できなかった質問</label><textarea id="interview-weak" name="weakAnswers" rows="2" maxlength="20000"></textarea></div><div class="field"><label for="interview-feedback">フィードバック</label><textarea id="interview-feedback" name="feedback" rows="2" maxlength="20000"></textarea></div><div class="field"><label for="interview-improvements">改善すべきこと</label><textarea id="interview-improvements" name="improvements" rows="2" maxlength="20000"></textarea></div><div class="field"><label for="interview-next">次回意識すること</label><textarea id="interview-next" name="nextFocus" rows="2" maxlength="20000"></textarea></div><fieldset><legend>改善対象の質問（複数選択可）</legend><div id="interview-question-options" class="question-options"></div></fieldset><label class="checkbox-field"><input name="resolved" type="checkbox">改善対応済み</label><p class="field-help">ステージ判定には「改善すべきこと」が入力された記録の対応完了を反映します。</p><p id="interview-error" class="form-error" role="alert"></p></div><div class="modal-footer"><button type="button" class="button secondary" data-action="close-dialog">キャンセル</button><button type="submit" class="button primary">記録を保存</button></div></form></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
